@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LeSuits - Boardroom</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error": "#ffb4ab",
+                        "outline-variant": "#4d4635",
+                        "on-tertiary-fixed-variant": "#005137",
+                        "surface-bright": "#3d392f",
+                        "on-background": "#eae1d4",
+                        "on-primary-fixed": "#241a00",
+                        "tertiary": "#70e3b0",
+                        "on-tertiary-fixed": "#002114",
+                        "primary": "#f2ca50",
+                        "surface-variant": "#38342b",
+                        "on-surface-variant": "#d0c5af",
+                        "on-primary-container": "#554300",
+                        "primary-container": "#d4af37",
+                        "tertiary-container": "#52c796",
+                        "tertiary-fixed-dim": "#68dba9",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-container": "#b3b1ff",
+                        "secondary-fixed": "#e2dfff",
+                        "inverse-primary": "#735c00",
+                        "on-primary": "#3c2f00",
+                        "surface-tint": "#e9c349",
+                        "on-secondary-fixed": "#0f0069",
+                        "surface": "#16130b",
+                        "secondary-fixed-dim": "#c3c0ff",
+                        "surface-dim": "#16130b",
+                        "secondary-container": "#3626ce",
+                        "on-tertiary-container": "#004f36",
+                        "inverse-on-surface": "#343027",
+                        "surface-container-high": "#2d2a21",
+                        "on-error": "#690005",
+                        "primary-fixed-dim": "#e9c349",
+                        "primary-fixed": "#ffe088",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#3323cc",
+                        "background": "#16130b",
+                        "surface-container-lowest": "#110e07",
+                        "on-secondary": "#1d00a5",
+                        "surface-container-low": "#1f1b13",
+                        "tertiary-fixed": "#85f8c4",
+                        "surface-container": "#231f17",
+                        "inverse-surface": "#eae1d4",
+                        "on-tertiary": "#003825",
+                        "surface-container-highest": "#38342b",
+                        "on-surface": "#eae1d4",
+                        "secondary": "#c3c0ff",
+                        "outline": "#99907c",
+                        "on-primary-fixed-variant": "#574500"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "unit": "4px",
+                        "panel-padding": "40px",
+                        "margin-safe": "32px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Inter"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"],
+                        "title-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "title-md": ["18px", { "lineHeight": "1.5", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #16130b; color: #eae1d4; }
+        .glass-panel { background: rgba(30, 26, 17, 0.4); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.05); }
+        .gold-glint { position: relative; overflow: hidden; }
+        .gold-glint::after { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(212, 175, 55, 0.2) 50%, rgba(255,255,255,0) 100%); transform: rotate(45deg); transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1); opacity: 0; pointer-events: none; }
+        .gold-glint:hover::after { left: 100%; opacity: 1; }
+        .gold-separator { height: 1px; background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.3), transparent); }
+        .marble-bg { background-image: url('data:image/svg+xml;utf8,<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100" height="100" filter="url(%23noise)" opacity="0.05"/></svg>'); }
+        
+        /* SideNav Styles from JSON */
+        .sidenav-container { @apply bg-surface-container-lowest/90 backdrop-blur-2xl h-screen w-80 fixed left-0 top-0 border-r border-white/5 shadow-[40px_0_60px_-15px_rgba(0,0,0,0.5)] flex flex-col py-panel-padding; }
+        .sidenav-active { @apply text-primary border-r-2 border-primary bg-gradient-to-r from-primary/10 to-transparent; }
+        .sidenav-inactive { @apply text-on-surface-variant/60 hover:text-on-surface; }
+        .sidenav-item { @apply hover:bg-white/5 transition-all duration-300 group transition-transform duration-500 cursor-pointer; }
+    </style>
+</head>
+<body class="font-body-lg overflow-hidden flex h-screen">
+<!-- Background Shader -->
+
+<!-- SideNavBar (JSON Context) -->
+<nav class="sidenav-container z-50">
+<div class="px-gutter mb-8">
+<h1 class="font-display-lg text-display-lg text-primary mb-2">LeSuits</h1>
+<div class="flex items-center gap-4 mt-8 p-4 rounded-xl glass-panel">
+<img class="w-12 h-12 rounded-full object-cover border border-outline/30" data-alt="A cinematic, high-contrast portrait of an executive leader in a dark, luxurious office environment, sharp focus, metallic accents, moody lighting, professional, ultra-premium aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjORKahEYMx31nAdbWnYxt6Sj0pHoVkdjfsojJd2vWNESC_FvXYzKgajda_6t9BIgPCzivGvFK8awsmaBTsZheTXdvkgrVgLti8vYontK6S7Egz1QTlclVgbQ40pGErYTPpjMe8NKzUSRMaGyuM-_OrZ8IMVtMVjjCYMuYnBygHE7LgVvN7XQ6i-T-HsBjbKut0I6HA6anfJr-XtazMWTFfde6W2Wi10WJSk9_7AAZ6bYAEgUKIDdzYA"/>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Executive Portal</div>
+<div class="font-label-caps text-label-caps text-primary/80 mt-1">Verified Member</div>
+</div>
+</div>
+</div>
+<div class="flex-1 px-4 flex flex-col gap-2 mt-8">
+<div class="sidenav-item sidenav-inactive flex items-center gap-4 px-4 py-3 rounded-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">chat_bubble</span>
+<span class="font-title-md text-title-md">Messages</span>
+</div>
+<!-- Active State based on prompt: Boardroom -->
+<div class="sidenav-item sidenav-active flex items-center gap-4 px-4 py-3 rounded-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+<span class="font-title-md text-title-md">Boardroom</span>
+</div>
+<div class="sidenav-item sidenav-inactive flex items-center gap-4 px-4 py-3 rounded-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">diversity_3</span>
+<span class="font-title-md text-title-md">Member Activity</span>
+</div>
+</div>
+<div class="px-gutter mt-auto">
+<button class="w-full bg-gradient-to-r from-primary-container to-primary text-on-primary font-title-md text-title-md py-4 rounded-xl gold-glint shadow-[0_0_20px_rgba(212,175,55,0.2)]">
+                New Briefing
+            </button>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="ml-80 flex-1 flex h-screen overflow-hidden">
+<!-- Left Panel: Boardrooms -->
+<section class="w-96 glass-panel border-r border-white/5 flex flex-col">
+<div class="p-gutter pb-4">
+<h2 class="font-headline-lg text-headline-lg mb-6">Boardrooms</h2>
+<div class="relative mb-6">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-[#121212] border-none border-b border-outline/30 text-on-surface font-body-lg pl-12 pr-4 py-3 focus:ring-1 focus:ring-primary focus:border-primary transition-all rounded-t-lg" placeholder="Search discussions..." type="text"/>
+</div>
+<button class="w-full bg-surface-container-high border border-outline/30 hover:border-primary/50 text-primary font-title-md text-title-md py-3 rounded-lg gold-glint flex items-center justify-center gap-2 transition-colors">
+<span class="material-symbols-outlined">add</span>
+                    Create Boardroom
+                </button>
+</div>
+<div class="gold-separator mx-gutter mb-4"></div>
+<div class="flex-1 overflow-y-auto px-gutter pb-gutter space-y-3 custom-scrollbar">
+<!-- Active Boardroom -->
+<div class="p-4 rounded-xl bg-surface-container/50 border border-primary/50 cursor-pointer marble-bg relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-r from-primary/5 to-transparent pointer-events-none"></div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-title-md text-title-md text-primary">Executive Leadership</h3>
+<span class="font-label-caps text-label-caps text-on-surface-variant">2m</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Q3 financial strategy alignment is required...</p>
+</div>
+<!-- Inactive Boardrooms -->
+<div class="p-4 rounded-xl bg-surface/30 border border-white/5 hover:border-outline/50 cursor-pointer transition-colors marble-bg">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-title-md text-title-md">Strategy Council</h3>
+<span class="font-label-caps text-label-caps text-on-surface-variant">1h</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant/70 truncate">Review of pending mergers and acquisitions.</p>
+</div>
+<div class="p-4 rounded-xl bg-surface/30 border border-white/5 hover:border-outline/50 cursor-pointer transition-colors marble-bg">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-title-md text-title-md">Global Operations</h3>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Yesterday</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant/70 truncate">Logistics updates from the EMEA region.</p>
+</div>
+</div>
+</section>
+<!-- Center Panel: Discussion (Active State) -->
+<section class="flex-1 flex flex-col relative">
+<!-- Header -->
+<header class="h-20 glass-panel border-b border-white/5 px-gutter flex items-center justify-between z-10">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high border border-outline/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">corporate_fare</span>
+</div>
+<div>
+<h2 class="font-headline-lg text-headline-lg text-lg">Executive Leadership</h2>
+<div class="font-label-caps text-label-caps text-on-surface-variant/70 mt-1">4 Members Online</div>
+</div>
+</div>
+<div class="flex gap-4">
+<button class="w-10 h-10 rounded-full hover:bg-white/5 flex items-center justify-center text-on-surface-variant transition-colors group">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">call</span>
+</button>
+<button class="w-10 h-10 rounded-full hover:bg-white/5 flex items-center justify-center text-on-surface-variant transition-colors group">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">videocam</span>
+</button>
+<button class="w-10 h-10 rounded-full hover:bg-white/5 flex items-center justify-center text-on-surface-variant transition-colors group">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">info</span>
+</button>
+</div>
+</header>
+<!-- Chat Area -->
+<div class="flex-1 overflow-y-auto p-gutter space-y-6 flex flex-col relative z-0">
+<!-- Incoming Message (Crystal Glass) -->
+<div class="flex gap-4 max-w-[80%]">
+<img class="w-10 h-10 rounded-full object-cover border border-outline/20 self-end" data-alt="A sophisticated corporate avatar of a male executive, sharp suit, dark moody lighting, cinematic realism, subtle metallic reflections, luxury aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfInHklqQI4zilaUjcjEVHJglRrjMotp7zCJLlmAmFUbjSqKvNan_iQ3SA90sgpyvH-jAnGa802SMHp6q1uzh2JHCGqIATdcXLluX0Xczh4u2SgUS8172edffSZJv_oU4HxScoaJTQEDffRr4k1Bd2ZuwDmQvNwVqjJa9qnKl6smXu8nxSVQa6bWYVSpV9CS4a7BtH87D_8g7P79vhYMpw3Nhq02c8oi-KeS4REYkvwQ_Km_jf2mgb5g"/>
+<div class="flex flex-col gap-1">
+<span class="font-label-caps text-label-caps text-on-surface-variant/60 ml-2">A. Sterling - 10:42 AM</span>
+<div class="bg-surface-container/40 backdrop-blur-md border border-white/10 rounded-2xl rounded-bl-none p-4 font-body-lg text-on-surface shadow-lg">
+                            The Q3 reports indicate a need to pivot our resource allocation in the APAC region. I propose we schedule an immediate briefing with regional directors.
+                        </div>
+</div>
+</div>
+<!-- Outgoing Message (Liquid Gold) -->
+<div class="flex gap-4 max-w-[80%] self-end flex-row-reverse">
+<div class="flex flex-col gap-1 items-end">
+<span class="font-label-caps text-label-caps text-on-surface-variant/60 mr-2">You - 10:45 AM</span>
+<div class="bg-gradient-to-br from-primary-container/20 to-surface-container border border-primary/30 rounded-2xl rounded-br-none p-4 font-body-lg text-on-surface shadow-[0_4px_20px_-5px_rgba(212,175,55,0.15)] relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-r from-transparent via-primary/5 to-transparent w-[200%] animate-[shimmer_3s_infinite]"></div>
+                            Agreed. I will initiate the protocol and prepare the briefing documents. Ensure the APAC leads are cleared for the secure channel.
+                        </div>
+<!-- Verified Status -->
+<div class="flex items-center gap-1 mt-1 mr-2">
+<span class="font-label-caps text-label-caps text-primary/70 text-[10px]">Verified</span>
+<span class="material-symbols-outlined text-[14px] text-primary">verified</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Input Area -->
+<div class="p-gutter pt-0 relative z-10">
+<div class="glass-panel rounded-xl p-2 flex items-end gap-2 border border-white/10 focus-within:border-primary/50 transition-colors">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors rounded-lg hover:bg-white/5">
+<span class="material-symbols-outlined">attach_file</span>
+</button>
+<textarea class="w-full bg-transparent border-none focus:ring-0 resize-none max-h-32 min-h-[44px] py-3 text-on-surface font-body-lg placeholder-on-surface-variant/50" placeholder="Draft communication..." rows="1"></textarea>
+<button class="p-3 bg-primary text-on-primary rounded-lg gold-glint flex items-center justify-center hover:scale-95 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Right Panel: Details -->
+<section class="w-80 glass-panel border-l border-white/5 flex flex-col">
+<div class="p-gutter">
+<h3 class="font-headline-lg text-headline-lg mb-2">Details</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant/80 mb-6">Strategic alignment and high-level decision making for C-Suite executives.</p>
+<div class="flex items-center justify-between mb-4">
+<h4 class="font-title-md text-title-md">Members</h4>
+<span class="font-label-caps text-label-caps bg-surface-container py-1 px-2 rounded-full border border-white/5">7 Total</span>
+</div>
+<div class="gold-separator mb-4"></div>
+<div class="space-y-4">
+<!-- Member Cards -->
+<div class="flex items-center gap-3 p-2 rounded-lg hover:bg-white/5 transition-colors cursor-pointer group">
+<img class="w-10 h-10 rounded-full object-cover border border-outline/20 group-hover:border-primary/50 transition-colors" data-alt="Female executive portrait, sleek modern styling, dark obsidian background, soft key light highlighting professional features, cinematic luxury tone." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDggwWFuFs9AP75npzYdTGTvzLnvA4PHfkSKGqwjvQ7HDAbbTdL9hwg9xfm_h1NI4wODwZXVO_XQC35JDeJVLYCNq1nF5fJaoOe6Y_D3gK-DAd6Yb9XgqED5LhmBeaBn749buvA7dgCqog0G9K1g8_qLahyq9xp6SCZiMwCDK04xRjoRW3Xc57mu84RfL0MzpiB-RRKyhvv8H8moxUr17sX18XGLsJD38h56XIDyAfp2t00Ladom9VGVQ"/>
+<div>
+<div class="font-title-md text-title-md text-sm">V. Vance</div>
+<div class="font-label-caps text-label-caps text-primary/70">Chief Operations</div>
+</div>
+</div>
+<div class="flex items-center gap-3 p-2 rounded-lg hover:bg-white/5 transition-colors cursor-pointer group">
+<img class="w-10 h-10 rounded-full object-cover border border-outline/20 group-hover:border-primary/50 transition-colors" data-alt="Male executive portrait, distinguished appearance, dark suit, moody architectural background, subtle metallic rim lighting, ultra-premium vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQ6LTI1mVNxIaq78SrGwtimlpt9GPX9kJMh_ox3BG8wtli2h3H9tWAVyQKXxK-9kd9xPtwLnPXKgb8TjCyj9OuEh7i3IWt3HUXbHp3CkSkfNXf1GekPUrNDvLUoiZqhBhMCfq0dM0wQQ2e9HFDQFvWF594_pyhgHWnykzC9asbmWSkcyOPAK-M-gURfXVXGntCPfjGGqHGx4mTkgSxx_y7PajLa9YzWdWMS0Ca_UYPcV5UOCUwci6d7w"/>
+<div>
+<div class="font-title-md text-title-md text-sm">A. Sterling</div>
+<div class="font-label-caps text-label-caps text-primary/70">Chief Financial</div>
+</div>
+</div>
+<div class="flex items-center gap-3 p-2 rounded-lg hover:bg-white/5 transition-colors cursor-pointer group">
+<img class="w-10 h-10 rounded-full object-cover border border-outline/20 group-hover:border-primary/50 transition-colors" data-alt="Female executive portrait, authoritative yet calm expression, high-contrast dark environment, subtle gold accents in attire, luxury corporate styling." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCONxRbuVsQ0TFRw8DXMa85_IvPF_6GXf89SCams9Bdntu1Ai_gz1aBtRDXh8ATyo6kSWg82MdqdDYQopwed2w9Nc46i-tU4R6PCA-zPM7zL-gcfVuLLaD0SU37OIMO3VtohrJK6gI-aDJWzgS67RtJiQ860OCFh6dyPV30TRM63TEBUMWjkDtD6ngUjspmwuoRuSIhRhSvVFleEUwuYiYhuvgvdHwK_uuhMMHxKHUnMpLezQXQGFJA_g"/>
+<div>
+<div class="font-title-md text-title-md text-sm">E. Rossi</div>
+<div class="font-label-caps text-label-caps text-primary/70">Chief Strategy</div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-auto p-gutter border-t border-white/5">
+<button class="w-full flex items-center justify-center gap-2 text-error font-title-md text-title-md py-3 rounded-lg hover:bg-error/10 transition-colors border border-transparent hover:border-error/20">
+<span class="material-symbols-outlined">logout</span>
+                    Leave Boardroom
+                </button>
+</div>
+</section>
+</main>
+</body></html>
